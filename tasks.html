@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- Контрольная работа по дисциплине «Проектирование сайтов и интернет-ориентированных ИС»
+     Вариант 2. Web-сайт «Планирование задач»
+     Выполнила: Гурина Софья Ивановна, группа ПИЮ-З-221 -->
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Список задач со сроками, приоритетами и категориями">
+  <title>Мои задачи - Планировщик задач</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Шапка: логотип и меню -->
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="">Планировщик задач</a>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="tasks.html" class="active">Мои задачи</a>
+        <a href="timer.html">Таймер</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Мои задачи</h1>
+
+    <div class="planner">
+
+      <!-- Форма добавления задачи -->
+      <section class="card">
+        <h2>Новая задача</h2>
+        <form id="taskForm" novalidate>
+          <div class="form-field">
+            <label for="title">Название задачи</label>
+            <input type="text" id="title" maxlength="80" placeholder="Например: позвонить маме">
+          </div>
+          <div class="form-field">
+            <label for="date">Срок выполнения</label>
+            <input type="date" id="date">
+          </div>
+          <div class="form-field">
+            <label for="priority">Приоритет</label>
+            <select id="priority">
+              <option value="high">Высокий</option>
+              <option value="medium" selected>Средний</option>
+              <option value="low">Низкий</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="category">Категория</label>
+            <select id="category">
+              <option>Учёба</option>
+              <option>Работа</option>
+              <option>Дом</option>
+              <option>Личное</option>
+            </select>
+          </div>
+          <!-- Сообщение об ошибке: скрипт показывает его, если название пустое -->
+          <p class="error" id="formError" hidden>Введите название задачи.</p>
+          <button type="submit" class="btn">Добавить задачу</button>
+        </form>
+      </section>
+
+      <!-- Список задач -->
+      <section class="card">
+        <h2>Список задач</h2>
+
+        <!-- Прогресс выполнения -->
+        <p class="progress-text" id="progressText"></p>
+        <div class="progress">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Фильтры -->
+        <div class="toolbar">
+          <div class="filters">
+            <button type="button" class="filter active" data-filter="all">Все</button>
+            <button type="button" class="filter" data-filter="active">Активные</button>
+            <button type="button" class="filter" data-filter="done">Выполненные</button>
+          </div>
+          <select id="categoryFilter" aria-label="Категория">
+            <option value="all">Все категории</option>
+            <option>Учёба</option>
+            <option>Работа</option>
+            <option>Дом</option>
+            <option>Личное</option>
+          </select>
+        </div>
+
+        <!-- Задачи выводит скрипт tasks.js -->
+        <ul class="task-list" id="taskList"></ul>
+        <p class="empty" id="emptyText" hidden>Задач нет. Добавьте новую задачу в форме.</p>
+
+        <button type="button" class="btn btn-light" id="clearDone">Удалить выполненные</button>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Подвал -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 «Планировщик задач». Контрольная работа, вариант 2. Выполнила: Гурина С. И., группа ПИЮ-З-221</p>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/tasks.js"></script>
+</body>
+
+</html>
