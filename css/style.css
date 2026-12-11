@@ -1,0 +1,563 @@
+/* Контрольная работа. Вариант 2. Web-сайт «Планирование задач»
+   Выполнила: Гурина Софья Ивановна, группа ПИЮ-З-221
+   Общая таблица стилей для всех страниц сайта */
+
+/* ---------- Цвета сайта ---------- */
+:root {
+  --blue: #3B5BDB;
+  --blue-dark: #2F4AC0;
+  --blue-light: #E8EDFF;
+  --bg: #F3F5FA;
+  --text: #1F2937;
+  --muted: #6B7280;
+  --line: #E1E5EE;
+  --red: #D9363E;
+  --orange: #E8890C;
+  --green: #2F9E44;
+}
+
+/* ---------- Общие настройки ---------- */
+* {
+  box-sizing: border-box;
+}
+
+/* Подвал всегда внизу окна: страница - колонка, main растягивается */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+main {
+  flex: 1;
+}
+
+/* Содержимое по центру, не шире 1040 px */
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1, h2, h3 {
+  margin: 0 0 12px;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+section {
+  margin: 28px 0;
+}
+
+.page-title {
+  margin: 28px 0 0;
+  font-size: 30px;
+}
+
+/* ---------- Шапка и меню ---------- */
+header {
+  background-color: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo img {
+  width: 36px;
+  height: 36px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+nav a {
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+/* Пункт меню при наведении мыши */
+nav a:hover {
+  background-color: var(--blue-light);
+}
+
+/* Пункт меню открытой страницы */
+nav a.active {
+  background-color: var(--blue);
+  color: white;
+}
+
+/* ---------- Кнопки ---------- */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--blue);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: var(--blue-dark);
+}
+
+.btn-light {
+  background-color: var(--blue-light);
+  color: var(--blue-dark);
+}
+
+.btn-light:hover {
+  background-color: #D5DEFF;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- Карточка: белый блок с рамкой ---------- */
+.card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background-color: white;
+}
+
+/* ---------- Главная страница ---------- */
+.hero {
+  padding: 36px 40px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #3B5BDB, #5C7CFA);
+  color: white;
+}
+
+.hero h1 {
+  font-size: 34px;
+}
+
+.hero .today {
+  margin: 0 0 16px;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.hero p {
+  max-width: 640px;
+}
+
+.hero .btn {
+  margin-top: 8px;
+  background-color: white;
+  color: var(--blue-dark);
+}
+
+.hero .btn:hover {
+  background-color: var(--blue-light);
+}
+
+/* Сводка: четыре блока в ряд */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.stat {
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: 12px;
+  background-color: white;
+}
+
+.stat.today   { border-top-color: var(--orange); }
+.stat.overdue { border-top-color: var(--red); }
+.stat.done    { border-top-color: var(--green); }
+
+.stat-number {
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.stat-label {
+  color: var(--muted);
+}
+
+.next-task {
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
+/* Возможности: три карточки в ряд */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.feature svg {
+  width: 40px;
+  height: 40px;
+  color: var(--blue);
+}
+
+.feature h3 {
+  margin-top: 10px;
+  font-size: 18px;
+}
+
+.feature p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.steps {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.steps li {
+  margin-bottom: 6px;
+}
+
+/* ---------- Страница «Мои задачи» ---------- */
+/* Форма слева, список справа */
+.planner {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  align-items: start;
+  margin: 20px 0 28px;
+}
+
+.planner section {
+  margin: 0;
+}
+
+.form-field {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+input[type="text"], input[type="date"], select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #C9D0DE;
+  border-radius: 8px;
+  background-color: white;
+  font: inherit;
+}
+
+input:focus, select:focus {
+  border-color: var(--blue);
+  outline: 2px solid var(--blue);
+}
+
+/* Поле с ошибкой и текст ошибки */
+input.invalid {
+  border-color: var(--red);
+}
+
+.error {
+  margin: 0 0 12px;
+  color: var(--red);
+}
+
+/* Полоса прогресса */
+.progress-text {
+  margin: 0 0 6px;
+  color: var(--muted);
+}
+
+.progress {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background-color: var(--blue-light);
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  background-color: var(--green);
+  transition: width 0.3s;
+}
+
+/* Фильтры */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: white;
+  font: inherit;
+  cursor: pointer;
+}
+
+.filter.active {
+  border-color: var(--blue);
+  background-color: var(--blue);
+  color: white;
+}
+
+.toolbar select {
+  width: auto;
+}
+
+/* Список задач */
+.task-list {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Цвет левой полосы зависит от приоритета */
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--orange);
+  border-radius: 10px;
+  background-color: white;
+}
+
+.task.high { border-left-color: var(--red); }
+.task.low  { border-left-color: var(--green); }
+
+.task input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+
+.task-body {
+  flex: 1;
+}
+
+.task-title {
+  font-weight: 600;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.badge {
+  padding: 1px 8px;
+  border-radius: 10px;
+  background-color: #EEF0F4;
+}
+
+.task.high .prio   { background-color: #FDECEC; color: var(--red); }
+.task.medium .prio { background-color: #FEF3E2; color: #B26A00; }
+.task.low .prio    { background-color: #E9F6EC; color: var(--green); }
+
+/* Просроченная задача */
+.task.overdue .task-date {
+  color: var(--red);
+  font-weight: 600;
+}
+
+/* Выполненная задача */
+.task.done {
+  background-color: #F7F8FA;
+}
+
+.task.done .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.delete {
+  padding: 2px 9px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.delete:hover {
+  background-color: #FDECEC;
+  color: var(--red);
+}
+
+.empty {
+  padding: 16px 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------- Страница «Таймер» ---------- */
+.timer-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: start;
+  margin: 20px 0 28px;
+}
+
+.timer-layout section {
+  margin: 0;
+}
+
+.timer {
+  text-align: center;
+}
+
+.modes {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.time {
+  margin: 10px 0;
+  font-size: 88px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.timer .progress-bar {
+  background-color: var(--blue);
+}
+
+/* Во время перерыва цифры и полоса зелёные */
+.timer.break .time {
+  color: var(--green);
+}
+
+.timer.break .progress-bar {
+  background-color: var(--green);
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0 14px;
+}
+
+.message {
+  min-height: 24px;
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.cycles {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ---------- Подвал ---------- */
+footer {
+  padding: 18px 0;
+  background-color: #1F2937;
+  color: #C9CED8;
+  font-size: 14px;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ---------- Экраны уже 760 px (телефоны) ---------- */
+@media (max-width: 760px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .features, .planner, .timer-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .hero {
+    padding: 28px 22px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .time {
+    font-size: 64px;
+  }
+
+  .modes .filter {
+    padding: 7px 10px;
+    white-space: nowrap;
+  }
+}
