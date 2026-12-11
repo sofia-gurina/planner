@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- Контрольная работа по дисциплине «Проектирование сайтов и интернет-ориентированных ИС»
+     Вариант 2. Web-сайт «Планирование задач»
+     Выполнила: Гурина Софья Ивановна, группа ПИЮ-З-221 -->
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Планировщик задач: список дел со сроками и приоритетами, таймер концентрации">
+  <title>Главная - Планировщик задач</title>
+  <!-- Значок на вкладке браузера -->
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <!-- Общая таблица стилей -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Шапка: логотип и меню -->
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="">Планировщик задач</a>
+      <nav>
+        <a href="index.html" class="active">Главная</a>
+        <a href="tasks.html">Мои задачи</a>
+        <a href="timer.html">Таймер</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Приветствие: текст и дату подставляет скрипт main.js -->
+    <section class="hero">
+      <h1 id="greeting">Добрый день!</h1>
+      <p class="today" id="today"></p>
+      <p>«Планировщик задач» помогает записывать дела, ставить сроки и приоритеты и не забывать о важном. Все задачи сохраняются в вашем браузере.</p>
+      <a class="btn" href="tasks.html">Открыть мои задачи</a>
+    </section>
+
+    <!-- Сводка: числа подставляет скрипт main.js -->
+    <section>
+      <h2>Сводка по задачам</h2>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-number" id="total">0</div>
+          <div class="stat-label">Всего задач</div>
+        </div>
+        <div class="stat today">
+          <div class="stat-number" id="todayCount">0</div>
+          <div class="stat-label">На сегодня</div>
+        </div>
+        <div class="stat overdue">
+          <div class="stat-number" id="overdueCount">0</div>
+          <div class="stat-label">Просрочено</div>
+        </div>
+        <div class="stat done">
+          <div class="stat-number" id="doneCount">0</div>
+          <div class="stat-label">Выполнено</div>
+        </div>
+      </div>
+      <p class="next-task" id="nextTask"></p>
+    </section>
+
+    <!-- Возможности сайта -->
+    <section>
+      <h2>Возможности сайта</h2>
+      <div class="features">
+        <div class="card feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 6h10M10 12h10M10 18h10"/>
+            <path d="M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/>
+          </svg>
+          <h3>Список задач</h3>
+          <p>Добавляйте задачи, отмечайте выполненные и удаляйте ненужные. Список сохраняется после закрытия браузера.</p>
+        </div>
+        <div class="card feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 21V4"/>
+            <path d="M5 4h12l-3 4.5 3 4.5H5"/>
+          </svg>
+          <h3>Сроки и приоритеты</h3>
+          <p>У каждой задачи есть срок, приоритет и категория. Просроченные задачи выделяются красным цветом.</p>
+        </div>
+        <div class="card feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="13" r="8"/>
+            <path d="M12 9v4l2.5 2M9 2h6"/>
+          </svg>
+          <h3>Таймер концентрации</h3>
+          <p>Работайте по 25 минут с короткими перерывами по методу «Помидора».</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Инструкция -->
+    <section class="card">
+      <h2>Как пользоваться</h2>
+      <ol class="steps">
+        <li>Откройте страницу «Мои задачи».</li>
+        <li>Введите название задачи, выберите срок, приоритет и категорию и нажмите «Добавить задачу».</li>
+        <li>Отмечайте выполненные задачи флажком: полоса прогресса покажет, какая часть работы сделана.</li>
+        <li>Для сосредоточенной работы включите таймер на странице «Таймер».</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- Подвал -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 «Планировщик задач». Контрольная работа, вариант 2. Выполнила: Гурина С. И., группа ПИЮ-З-221</p>
+    </div>
+  </footer>
+
+  <!-- Скрипты: сначала общие функции, затем скрипт страницы -->
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
