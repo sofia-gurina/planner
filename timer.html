@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- Контрольная работа по дисциплине «Проектирование сайтов и интернет-ориентированных ИС»
+     Вариант 2. Web-сайт «Планирование задач»
+     Выполнила: Гурина Софья Ивановна, группа ПИЮ-З-221 -->
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Таймер концентрации по методу «Помидора»">
+  <title>Таймер - Планировщик задач</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Шапка: логотип и меню -->
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="">Планировщик задач</a>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="tasks.html">Мои задачи</a>
+        <a href="timer.html" class="active">Таймер</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Таймер концентрации</h1>
+
+    <div class="timer-layout">
+
+      <!-- Таймер: время и кнопки обрабатывает скрипт timer.js -->
+      <section class="card timer" id="timer">
+        <div class="modes">
+          <button type="button" class="filter mode active" data-mode="work">Работа 25 мин</button>
+          <button type="button" class="filter mode" data-mode="break">Перерыв 5 мин</button>
+        </div>
+
+        <div class="time" id="time">25:00</div>
+
+        <div class="progress">
+          <div class="progress-bar" id="timerBar"></div>
+        </div>
+
+        <div class="timer-controls">
+          <button type="button" class="btn" id="start">Старт</button>
+          <button type="button" class="btn btn-light" id="reset">Сброс</button>
+        </div>
+
+        <p class="message" id="message">Нажмите «Старт», чтобы начать работу.</p>
+        <p class="cycles">Завершено рабочих циклов: <b id="cycles">0</b></p>
+      </section>
+
+      <!-- Описание метода -->
+      <section class="card">
+        <h2>Метод «Помидора»</h2>
+        <p>Метод помогает не отвлекаться и не уставать: работа делится на короткие отрезки с перерывами между ними.</p>
+        <ol class="steps">
+          <li>Выберите одну задачу из своего списка.</li>
+          <li>Работайте над ней 25 минут, ни на что не отвлекаясь.</li>
+          <li>Сделайте перерыв на 5 минут.</li>
+          <li>После четырёх циклов отдохните подольше: 15&ndash;30 минут.</li>
+        </ol>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Подвал -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 «Планировщик задач». Контрольная работа, вариант 2. Выполнила: Гурина С. И., группа ПИЮ-З-221</p>
+    </div>
+  </footer>
+
+  <script src="js/timer.js"></script>
+</body>
+
+</html>
